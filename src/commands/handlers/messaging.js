@@ -4,7 +4,6 @@ const _ = {
     each: require('lodash/each'),
     find: require('lodash/find'),
 };
-const util = require('util');
 
 const handlers = {
     NOTICE: function(command, handler) {
@@ -78,12 +77,6 @@ const handlers = {
                     account: command.getTag('account'),
                     batch: command.batch
                 });
-            } else if (ctcp_command === 'VERSION' && handler.connection.options.version) {
-                handler.connection.write(util.format(
-                    'NOTICE %s :\x01VERSION %s\x01',
-                    command.nick,
-                    handler.connection.options.version
-                ));
             } else {
                 handler.emit('ctcp request', {
                     from_server: !command.nick,

@@ -426,8 +426,9 @@ Also triggers a **message** event with .type = 'privmsg'
 
 **ctcp request**
 
-The `VERSION` CTCP is handled internally and will not trigger this event, unless you set the
-`version` option to `null`
+All CTCP requests, including `VERSION`, trigger this event. When `options.version` is set, an
+automatic response is sent after the event is emitted. Middleware can suppress both the event
+and the auto-response by not calling `next()`.
 ~~~javascript
 {
     nick: 'prawnsalad',

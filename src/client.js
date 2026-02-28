@@ -259,6 +259,11 @@ module.exports = class IrcClient extends EventEmitter {
                 }
 
                 client.emit(event_name, event_arg);
+
+                // Auto-respond to CTCP VERSION after middleware has had a chance to suppress
+                if (event_name === 'ctcp request' && event_arg.type === 'VERSION' && event_arg.nick && client.options.version) {
+                    client.ctcpResponse(event_arg.nick, 'VERSION', client.options.version);
+                }
             });
         });
     }
